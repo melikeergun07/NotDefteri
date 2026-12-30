@@ -1,0 +1,7 @@
+build*/
+.vs/
+.vscode/
+*.user
+*.ndf
+*.ndf.tmp
+.DS_Store
