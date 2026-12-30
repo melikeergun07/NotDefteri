@@ -1,0 +1,118 @@
+classDiagram
+direction LR
+
+class NotDefteri {
+  +ogrenciEkle(Ogrenci)
+  +dersEkle(kod, ad, kredi)
+  +derseKaydet(no, ders) DersKaydi
+  +ogrenciBul(no) Ogrenci
+  +dersRaporu(kod) DersRaporu
+  +onurListesi(n)
+  +alfabetikListe()
+  +kalanlar()
+  +ornekVeriEkle()
+}
+class Ogrenci {
+  -no_ string
+  -ad_ string
+  -soyad_ string
+  +gecerliMi() bool
+  +operator==()
+  +operator<=>()
+}
+class DersTanimi {
+  <<struct>>
+  +kod string
+  +ad string
+  +kredi int
+}
+class Karne {
+  +dersEkle(ders) DersKaydi
+  +bul(kod) DersKaydi
+  +gano() double
+  +yuzlukOrtalama() double
+}
+class DersKaydi {
+  +operator+=(Degerlendirme) DersKaydi
+  +ortalama() double
+  +toplamAgirlik() double
+  +agirlikUyarisi() string
+}
+class Degerlendirme {
+  <<abstract>>
+  -ad_ string
+  -agirlik_ double
+  +puan()* double
+  +tur()* string
+  +etiket()* string
+  +veriler()* string
+  +ayrinti() string
+}
+class Sinav {
+  -ham_ double
+  +puan() double
+}
+class Odev {
+  -ham_ double
+  -gecikmeGun_ int
+  +puan() double
+}
+class Proje {
+  -rapor_ double
+  -sunum_ double
+  +puan() double
+}
+class Liste~T~ {
+  -bas_ unique_ptr
+  -son_ DugumPtr
+  +ekleSona(T) T
+  +begin()
+  +end()
+}
+class Dugum~T~ {
+  <<struct>>
+  +deger T
+  +sonraki unique_ptr
+}
+class ListeYineleyici~T,V~ {
+  +operator*() V
+  +operator++()
+  +operator==() bool
+}
+class HashTablosu~K,V~ {
+  +ekle(K, V) bool
+  +bul(K) VPtr
+}
+class Obek~T~ {
+  +ekle(T)
+  +tepe() T
+  +cikar()
+}
+class IkiliAramaAgaci~T~ {
+  +ekle(T)
+  +icSiraGez(islev)
+}
+class NotDefteriHatasi
+class GecersizNot
+class OgrenciBulunamadi
+class AgirlikHatasi
+
+NotDefteri *-- "1" Liste~T~ : ogrenciler
+Liste~T~ o-- Ogrenci : T
+NotDefteri *-- "0..*" Karne : unique_ptr
+NotDefteri o-- "0..*" DersTanimi : shared_ptr
+NotDefteri *-- "1" HashTablosu~K,V~ : dizin
+NotDefteri ..> Obek~T~ : onur listesi
+NotDefteri ..> IkiliAramaAgaci~T~ : alfabetik
+Karne *-- "0..*" DersKaydi : unique_ptr
+DersKaydi o-- "1" DersTanimi : shared_ptr const
+DersKaydi *-- "0..*" Degerlendirme : unique_ptr
+Degerlendirme <|-- Sinav
+Degerlendirme <|-- Odev
+Degerlendirme <|-- Proje
+Liste~T~ *-- "0..*" Dugum~T~
+Liste~T~ ..> ListeYineleyici~T,V~ : begin end
+ListeYineleyici~T,V~ --> Dugum~T~ : gozlemci
+NotDefteriHatasi <|-- GecersizNot
+NotDefteriHatasi <|-- OgrenciBulunamadi
+NotDefteriHatasi <|-- AgirlikHatasi
